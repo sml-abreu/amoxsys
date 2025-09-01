@@ -1,0 +1,33 @@
+# Configuração para fins de linha
+* text=auto eol=lf
+*.{cmd,[cC][mM][dD]} text eol=crlf
+*.{bat,[bB][aA][tT]} text eol=crlf
+
+# Arquivos binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.bz2 binary
+*.tar binary
+*.exe binary
+*.dll binary
+*.pdb binary
+*.obj binary
+*.lib binary
+
+# Arquivos de configuração do Windows
+*.sln text eol=crlf
+*.vcxproj* text eol=crlf
+*.csproj text eol=crlf
+*.filters text eol=crlf
+*.user text eol=crlf

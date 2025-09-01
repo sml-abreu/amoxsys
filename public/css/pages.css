@@ -1,0 +1,287 @@
+/* Page-specific styles */
+
+/* Dashboard */
+.dashboard-stats {
+    margin-bottom: var(--space-8);
+}
+
+.stock-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+}
+
+.stock-status.adequate {
+    background-color: var(--success-100);
+    color: var(--success-600);
+}
+
+.stock-status.alert {
+    background-color: var(--error-100);
+    color: var(--error-600);
+}
+
+/* Product Type Labels */
+.product-type {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-md);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    text-transform: capitalize;
+}
+
+.product-type.maintenance {
+    background-color: var(--primary-100);
+    color: var(--primary-600);
+}
+
+.product-type.cleaning {
+    background-color: var(--success-100);
+    color: var(--success-600);
+}
+
+.product-type.packaging {
+    background-color: var(--warning-100);
+    color: var(--warning-600);
+}
+
+.product-type.office {
+    background-color: var(--secondary-100);
+    color: var(--secondary-600);
+}
+
+.product-type.ppe {
+    background-color: var(--error-100);
+    color: var(--error-600);
+}
+
+.product-type.electrical {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.product-type.plumbing {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.product-type.safety {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.product-type.store {
+    background-color: #f3e8ff;
+    color: #7c3aed;
+}
+
+.product-type.chemicals {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+/* Quantity Display */
+.quantity-display {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--font-medium);
+}
+
+.quantity-display.zero {
+    color: var(--error-600);
+}
+
+.quantity-display.low {
+    color: var(--warning-600);
+}
+
+.quantity-display.adequate {
+    color: var(--success-600);
+}
+
+.quantity-display i {
+    font-size: var(--text-sm);
+}
+
+/* Form Layouts */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.form-grid.two-columns {
+    grid-template-columns: 1fr 1fr;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-light);
+}
+
+/* Modal Forms */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Date Display */
+.date-display {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-dot.success {
+    background-color: var(--success-500);
+}
+
+.status-dot.warning {
+    background-color: var(--warning-500);
+}
+
+.status-dot.error {
+    background-color: var(--error-500);
+}
+
+/* Search and Filter Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.search-input {
+    flex: 1;
+    position: relative;
+}
+
+.search-input input {
+    padding-left: var(--space-10);
+}
+
+.search-input i {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    transition: all var(--transition-fast);
+    border: 1px solid var(--border-medium);
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--primary-500);
+    color: var(--text-white);
+    border-color: var(--primary-500);
+}
+
+.pagination-btn.active {
+    background-color: var(--primary-600);
+    color: var(--text-white);
+    border-color: var(--primary-600);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Info Cards */
+.info-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.info-card.warning {
+    border-color: var(--warning-300);
+    background-color: var(--warning-50);
+}
+
+.info-card.error {
+    border-color: var(--error-300);
+    background-color: var(--error-50);
+}
+
+.info-card.success {
+    border-color: var(--success-300);
+    background-color: var(--success-50);
+}
+
+/* Progress Bars */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary-500);
+    transition: width var(--transition-normal);
+}
+
+.progress-fill.success {
+    background-color: var(--success-500);
+}
+
+.progress-fill.warning {
+    background-color: var(--warning-500);
+}
+
+.progress-fill.error {
+    background-color: var(--error-500);
+}

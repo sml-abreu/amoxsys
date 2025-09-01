@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMOX - Sistema de Almoxarifado</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-boxes"></i>
+            <p>Carregando AMOX...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-warehouse"></i>
+                <h1>AMOX</h1>
+                <p>Sistema de Almoxarifado</p>
+            </div>
+            <button id="login-btn" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i>
+                Acessar Sistema
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-warehouse"></i>
+                <span>AMOX</span>
+                <button class="sidebar-close" aria-label="Fechar menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#products" class="nav-item" data-page="products">
+                    <i class="fas fa-boxes"></i>
+                    <span>Produtos</span>
+                </a>
+                <a href="#entries" class="nav-item" data-page="entries">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Entradas</span>
+                </a>
+                <a href="#requests" class="nav-item" data-page="requests">
+                    <i class="fas fa-minus-circle"></i>
+                    <span>Requisições</span>
+                </a>
+                <a href="#users" class="nav-item" data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span>Usuários</span>
+                </a>
+                <a href="#departments" class="nav-item" data-page="departments">
+                    <i class="fas fa-building"></i>
+                    <span>Setores</span>
+                </a>
+                <a href="#audit" class="nav-item" data-page="audit">
+                    <i class="fas fa-history"></i>
+                    <span>Auditoria</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">AMOX</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-secondary" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon products">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-products">0</h3>
+                                <p>Total de Produtos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon entries">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-entries">0</h3>
+                                <p>Entradas (Mês)</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon requests">
+                                <i class="fas fa-minus-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-requests">0</h3>
+                                <p>Requisições (Semana)</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stock">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="low-stock">0</h3>
+                                <p>Estoque Baixo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>Requisições por Mês</h3>
+                            </div>
+                            <div class="card-content">
+                                <canvas id="requests-by-month-chart" height="140"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-chart-pie"></i>
+                                <h3>Produtos por Tipo</h3>
+                            </div>
+                            <div class="card-content">
+                                <canvas id="products-by-type-chart" height="140"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Atividades Recentes</h3>
+                            </div>
+                            <div class="card-content">
+                                <div id="recent-activities" class="activities-list">
+                                    <!-- Activities will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="products-page" class="page">
+                    <div class="page-header">
+                        <h2>Busca e Filtros</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="export-products-btn">
+                                <i class="fas fa-download"></i>
+                                Exportar CSV
+                            </button>
+                            <button class="btn btn-primary" id="add-product-btn">
+                                <i class="fas fa-plus"></i>
+                                Novo Produto
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <select id="product-type-filter" class="form-select">
+                            <option value="">Todos os tipos</option>
+                            <option value="maintenance">Manutenção</option>
+                            <option value="cleaning">Limpeza</option>
+                            <option value="packaging">Embalagem</option>
+                            <option value="office">Escritório</option>
+                            <option value="ppe">EPI</option>
+                            <option value="electrical">Elétrico</option>
+                            <option value="plumbing">Hidráulico</option>
+                            <option value="safety">Segurança</option>
+                            <option value="store">Loja</option>
+                            <option value="chemicals">Químicos</option>
+                        </select>
+                        <select id="product-stock-filter" class="form-select">
+                            <option value="all">Todos os estoques</option>
+                            <option value="zero">Estoque zero</option>
+                            <option value="low">Estoque baixo</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Marca</th>
+                                    <th>Tipo</th>
+                                    <th>Quantidade</th>
+                                    <th>Criado em</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <!-- Products will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Entries Page -->
+                <div id="entries-page" class="page">
+                    <div class="page-header">
+                        <h2>Busca e Filtros</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="export-entries-btn">
+                                <i class="fas fa-download"></i>
+                                Exportar CSV
+                            </button>
+                            <button class="btn btn-primary" id="add-entry-btn">
+                                <i class="fas fa-plus"></i>
+                                Nova Entrada
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <select id="entry-product-filter" class="form-select">
+                            <option value="">Todos os produtos</option>
+                        </select>
+                        <select id="entry-period-filter" class="form-select">
+                            <option value="">Todos os períodos</option>
+                            <option value="today">Hoje</option>
+                            <option value="week">Esta semana</option>
+                            <option value="month">Este mês</option>
+                            <option value="year">Este ano</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Quantidade</th>
+                                    <th>Data de Entrada</th>
+                                    <th>Fornecedor</th>
+                                    <th>Criado em</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="entries-table-body">
+                                <!-- Entries will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Requests Page -->
+                <div id="requests-page" class="page">
+                    <div class="page-header">
+                        <h2>Busca e Filtros</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="export-requests-btn">
+                                <i class="fas fa-download"></i>
+                                Exportar CSV
+                            </button>
+                            <button class="btn btn-primary" id="add-request-btn">
+                                <i class="fas fa-plus"></i>
+                                Nova Requisição
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <select id="request-department-filter" class="form-select">
+                            <option value="">Todos os setores</option>
+                        </select>
+                        <select id="request-user-filter" class="form-select">
+                            <option value="">Todos os usuários</option>
+                        </select>
+                        <select id="request-product-filter" class="form-select">
+                            <option value="">Todos os produtos</option>
+                        </select>
+                        <select id="request-period-filter" class="form-select">
+                            <option value="">Todos os períodos</option>
+                            <option value="today">Hoje</option>
+                            <option value="week">Esta semana</option>
+                            <option value="month">Este mês</option>
+                            <option value="year">Este ano</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Setor</th>
+                                    <th>Usuário</th>
+                                    <th>Produto</th>
+                                    <th>Quantidade</th>
+                                    <th>Data da Requisição</th>
+                                    <th>Criado em</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requests-table-body">
+                                <!-- Requests will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users Page -->
+                <div id="users-page" class="page">
+                    <div class="page-header">
+                        <h2>Busca e Filtros</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="export-users-btn">
+                                <i class="fas fa-download"></i>
+                                Exportar CSV
+                            </button>
+                            <button class="btn btn-primary" id="add-user-btn">
+                                <i class="fas fa-plus"></i>
+                                Novo Usuário
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <select id="user-department-filter" class="form-select">
+                            <option value="">Todos os setores</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Matrícula</th>
+                                    <th>Cargo</th>
+                                    <th>Setor</th>
+                                    <th>Criado em</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Users will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Departments Page -->
+                <div id="departments-page" class="page">
+                    <div class="page-header">
+                        <h2>Busca e Filtros</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="export-departments-btn">
+                                <i class="fas fa-download"></i>
+                                Exportar CSV
+                            </button>
+                            <button class="btn btn-primary" id="add-department-btn">
+                                <i class="fas fa-plus"></i>
+                                Novo Setor
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Descrição</th>
+                                    <th>Criado em</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="departments-table-body">
+                                <!-- Departments will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Audit Page -->
+                <div id="audit-page" class="page">
+                    <div class="page-header">
+                        <h2>Busca e Filtros</h2>
+                        <div class="page-actions">
+                            <select id="audit-limit-filter" class="form-select">
+                                <option value="50">50 registros</option>
+                                <option value="100">100 registros</option>
+                                <option value="200">200 registros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Data/Hora</th>
+                                    <th>Ação</th>
+                                    <th>Entidade</th>
+                                    <th>Descrição</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body">
+                                <!-- Audit logs will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/products.js"></script>
+    <script src="js/pages/entries.js"></script>
+    <script src="js/pages/requests.js"></script>
+    <script src="js/pages/users.js"></script>
+    <script src="js/pages/departments.js"></script>
+    <script src="js/pages/audit.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
