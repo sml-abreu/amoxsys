@@ -10,7 +10,8 @@ const CONFIG = {
         REQUESTS: '/requests',
         USERS: '/users',
         DEPARTMENTS: '/departments',
-        AUDIT: '/audit/logs'
+        AUDIT: '/audit/logs',
+        SUPPLIERS: '/suppliers'
     },
     STORAGE_KEYS: {
         TOKEN: 'amox_token'

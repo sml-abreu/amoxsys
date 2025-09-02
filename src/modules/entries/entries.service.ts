@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { HttpService } from '@nestjs/axios';
 import { CsvService } from '../../common/services/csv.service';
 import { AuditService } from '../../common/services/audit.service';
 import { PendingOperationsService } from '../../common/services/pending-operations.service';
@@ -8,14 +7,12 @@ import { Entry } from '../../common/interfaces/entry.interface';
 import { CreateEntryDto } from './dto/create-entry.dto';
 import { UpdateEntryDto } from './dto/update-entry.dto';
 import { v4 as uuidv4 } from 'uuid';
-import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 // Serviço de Entradas: gerencia criação, listagem, atualização e remoção de entradas
 export class EntriesService {
   // Injeção de serviços utilitários (CSV, auditoria, operações pendentes e produtos)
   constructor(
-    private readonly httpService: HttpService,
     private readonly csvService: CsvService,
     private readonly auditService: AuditService,
     private readonly pendingOperationsService: PendingOperationsService,
@@ -33,27 +30,6 @@ export class EntriesService {
     { id: 'updatedAt', title: 'updatedAt' },
   ];
 
-  // Busca dados da empresa pelo CNPJ na API do Brasil API
-  private async fetchCompanyData(cnpj: string): Promise<string> {
-    try {
-      // Remove caracteres especiais do CNPJ
-      const cleanCnpj = cnpj.replace(/[^\d]/g, '');
-      
-      // Faz a requisição para a API do Brasil API
-      const response = await firstValueFrom(
-        this.httpService.get(`https://brasilapi.com.br/api/cnpj/v1/${cleanCnpj}`)
-      );
-      
-      const data = response.data;
-      
-      // Retorna nome fantasia se disponível, senão razão social
-      return data.nome_fantasia || data.razao_social || 'Empresa não identificada';
-    } catch (error) {
-      console.error('Erro ao buscar dados do CNPJ:', error);
-      // Em caso de erro, retorna uma mensagem genérica
-      return 'Fornecedor não identificado';
-    }
-  }
   // Lista entradas com filtros opcionais (por produto e período)
   async findAll(productId?: string, period?: string): Promise<Entry[]> {
     const entries = await this.csvService.readCsv<Entry>('entries.csv');
@@ -135,8 +111,6 @@ export class EntriesService {
     // Verificar se o produto existe e está ativo
     const product = await this.productsService.findOne(createEntryDto.productId);
 
-    // Buscar dados da empresa pelo CNPJ
-    const supplierName = await this.fetchCompanyData(createEntryDto.cnpj);
     // Inicia controle de operação pendente para consistência
     const operationId = await this.pendingOperationsService.startOperation(
       'CREATE_ENTRY',
@@ -151,7 +125,7 @@ export class EntriesService {
         productId: createEntryDto.productId,
         quantity: createEntryDto.quantity,
         entryDate: createEntryDto.entryDate,
-        supplier: supplierName,
+        supplier: createEntryDto.supplier,
         createdAt: new Date().toISOString(),
       };
 
@@ -204,8 +178,6 @@ export class EntriesService {
     // Verificar se o produto existe e está ativo (o mesmo da entrada antiga)
     const product = await this.productsService.findOne(oldEntry.productId);
 
-    // Buscar dados da empresa pelo CNPJ
-    const supplierName = await this.fetchCompanyData(updateEntryDto.cnpj);
     // Inicia operação pendente para atualização
     const operationId = await this.pendingOperationsService.startOperation(
       'UPDATE_ENTRY',
@@ -223,7 +195,7 @@ export class EntriesService {
         productId: updateEntryDto.productId,
         quantity: Number(updateEntryDto.quantity),
         entryDate: updateEntryDto.entryDate,
-        supplier: supplierName,
+        supplier: updateEntryDto.supplier,
         updatedAt: new Date().toISOString(),
       };
 

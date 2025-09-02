@@ -4,7 +4,7 @@ export interface Entry {
   productId: string;
   quantity: number;
   entryDate: string;
-  supplier: string; // Nome da empresa obtido via API
+  supplier: string;
   createdAt: string;
   updatedAt?: string;
   // Campos denormalizados (opcionais) para facilitar renderização no frontend

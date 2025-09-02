@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { HttpModule } from '@nestjs/axios';
 import { EntriesController } from './entries.controller';
 import { EntriesService } from './entries.service';
 import { CsvService } from '../../common/services/csv.service';
@@ -11,7 +10,7 @@ import { ProductsModule } from '../products/products.module';
 // Módulo de Entradas: agrupa controller, service e dependências necessárias
 @Module({
   // Importa sessão (guards) e módulo de produtos (para ajustes de estoque)
-  imports: [SessionModule, ProductsModule, HttpModule],
+  imports: [SessionModule, ProductsModule],
   // Controlador responsável pelas rotas de entradas
   controllers: [EntriesController],
   // Providers: serviço de entradas + utilitários (CSV, auditoria e operações pendentes)

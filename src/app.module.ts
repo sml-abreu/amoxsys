@@ -11,6 +11,7 @@ import { EntriesModule } from './modules/entries/entries.module';
 import { RequestsModule } from './modules/requests/requests.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { AuditModule } from './modules/audit/audit.module';
+import { SuppliersModule } from './modules/suppliers/suppliers.module';
 
 // Módulo raiz da aplicação: centraliza configuração e módulos de domínio
 @Module({
@@ -33,6 +34,7 @@ import { AuditModule } from './modules/audit/audit.module';
     RequestsModule,
     DashboardModule,
     AuditModule,
+    SuppliersModule,
   ],
   // Controller básico para health-check
   controllers: [AppController],

@@ -18,9 +18,9 @@ export class UpdateEntryDto {
   @IsDateString()
   entryDate: string;
 
-  // CNPJ do fornecedor (será convertido para nome via API)
+  // Nome do fornecedor
   @IsString()
   @IsNotEmpty()
-  @Length(14, 18, { message: 'CNPJ deve ter entre 14 e 18 caracteres' })
-  cnpj: string;
+  @Length(2, 100, { message: 'Fornecedor deve ter entre 2 e 100 caracteres' })
+  supplier: string;
 }

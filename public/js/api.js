@@ -275,6 +275,12 @@ class ApiService {
     async getAuditLogs(limit = 50) {
         return this.request(`${CONFIG.ENDPOINTS.AUDIT}?limit=${limit}`);
     }
+
+    // Suppliers
+    async getSupplierByCnpj(cnpj) {
+        const clean = (cnpj || '').replace(/\D/g, '');
+        return this.request(`${CONFIG.ENDPOINTS.SUPPLIERS}/cnpj/${encodeURIComponent(clean)}`);
+    }
 }
 
 // Create global API instance

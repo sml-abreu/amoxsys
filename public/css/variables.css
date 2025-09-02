@@ -117,4 +117,27 @@
     --sidebar-width: 280px;
     --header-height: 64px;
     --container-max-width: 1200px;
+
+    /* Scrollbar (defaults) */
+    --scrollbar-thumb: var(--primary-400);
+    --scrollbar-thumb-hover: var(--primary-500);
+    --scrollbar-track: var(--bg-secondary);
+}
+
+/* Dark mode overrides (only scrollbar) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --scrollbar-thumb: var(--bg-dark);
+        --scrollbar-thumb-hover: var(--secondary-700);
+        --scrollbar-track: var(--secondary-800);
+    }
+}
+
+/* Explicit triggers (class/attribute) */
+:root.dark,
+[data-theme="dark"],
+.dark {
+    --scrollbar-thumb: var(--bg-dark);
+    --scrollbar-thumb-hover: var(--secondary-700);
+    --scrollbar-track: var(--secondary-800);
 }

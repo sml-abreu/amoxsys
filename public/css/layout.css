@@ -1,5 +1,29 @@
 /* Layout */
 
+/* Global Scrollbar Styles */
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--bg-secondary);
+}
+/* WebKit */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--radius-lg);
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
 /* Loading Screen */
 .loading-screen {
     position: fixed;
@@ -65,6 +89,14 @@
     display: flex;
     height: 100vh;
     overflow: hidden;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--text-white);
 }
 
 /* Sidebar */
@@ -257,7 +289,7 @@
 /* Filters */
 .filters {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: var(--space-4);
     margin-bottom: var(--space-6);
     flex-wrap: wrap;
@@ -270,7 +302,7 @@
 /* Grid Layouts */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
     gap: var(--space-6);
     margin-bottom: var(--space-8);
 }

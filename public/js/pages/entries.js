@@ -133,9 +133,18 @@ class EntriesPage {
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="cnpj">CNPJ do Fornecedor *</label>
-                    <input type="text" class="form-input" name="cnpj" id="cnpj" placeholder="00.000.000/0000-00" maxlength="18" required>
-                    <small class="form-hint">Digite o CNPJ e o nome da empresa será preenchido automaticamente</small>
+                    <label class="form-label" for="supplierCnpj">CNPJ do Fornecedor</label>
+                    <div class="form-grid two-columns">
+                        <input type="text" class="form-input" name="supplierCnpj" id="supplierCnpj" placeholder="00.000.000/0000-00">
+                        <button type="button" class="btn btn-secondary" id="lookup-supplier-btn">
+                            <i class="fas fa-search"></i>
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="supplier">Fornecedor *</label>
+                    <input type="text" class="form-input" name="supplier" id="supplier" required>
                 </div>
                 <div class="form-actions">
                     <button type="button" class="btn btn-secondary" onclick="hideModal()">
@@ -156,6 +165,7 @@ class EntriesPage {
             e.preventDefault();
             this.handleEntrySubmit();
         });
+        this.bindSupplierLookup();
     }
 
     showEditEntryModal(entry) {
@@ -183,13 +193,18 @@ class EntriesPage {
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="cnpj">CNPJ do Fornecedor *</label>
-                    <input type="text" class="form-input" name="cnpj" id="cnpj" value="${entry.cnpj || ''}" placeholder="00.000.000/0000-00" maxlength="18" required>
-                    <small class="form-hint">Digite o CNPJ e o nome da empresa será preenchido automaticamente</small>
-                    <div class="form-group" style="margin-top: 10px;">
-                        <label class="form-label">Fornecedor Atual:</label>
-                        <div class="form-display">${entry.supplier}</div>
+                    <label class="form-label" for="supplierCnpj">CNPJ do Fornecedor</label>
+                    <div class="form-grid two-columns">
+                        <input type="text" class="form-input" name="supplierCnpj" id="supplierCnpj" placeholder="00.000.000/0000-00">
+                        <button type="button" class="btn btn-secondary" id="lookup-supplier-btn">
+                            <i class="fas fa-search"></i>
+                            Buscar
+                        </button>
                     </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="supplier">Fornecedor *</label>
+                    <input type="text" class="form-input" name="supplier" id="supplier" value="${entry.supplier}" required>
                 </div>
                 <div class="form-actions">
                     <button type="button" class="btn btn-secondary" onclick="hideModal()">
@@ -210,6 +225,7 @@ class EntriesPage {
             e.preventDefault();
             this.handleEntrySubmit(entry.id);
         });
+        this.bindSupplierLookup();
     }
 
     async handleEntrySubmit(entryId = null) {
@@ -220,7 +236,7 @@ class EntriesPage {
             productId: formData.get('productId'),
             quantity: parseInt(formData.get('quantity')),
             entryDate: formData.get('entryDate') + 'T00:00:00.000Z',
-            cnpj: formData.get('cnpj')
+            supplier: formData.get('supplier')
         };
         
         // Validate form
@@ -228,7 +244,7 @@ class EntriesPage {
             productId: { required: true },
             quantity: { required: true, type: 'number' },
             entryDate: { required: true },
-            cnpj: { required: true, minLength: 14, maxLength: 18 }
+            supplier: { required: true, minLength: 2, maxLength: 100 }
         });
         
         if (Object.keys(errors).length > 0) {
@@ -287,6 +303,46 @@ class EntriesPage {
         } catch (error) {
             handleError(error, 'Export Entries');
         }
+    }
+
+    bindSupplierLookup() {
+        const btn = document.getElementById('lookup-supplier-btn');
+        const cnpjInput = document.getElementById('supplierCnpj');
+        const supplierInput = document.getElementById('supplier');
+        if (!btn || !cnpjInput || !supplierInput) return;
+
+        const doLookup = async () => {
+            const raw = cnpjInput.value || '';
+            if (!raw.trim()) {
+                showToast('warning', 'CNPJ', 'Informe um CNPJ para buscar.');
+                return;
+            }
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Buscando...';
+            try {
+                const data = await api.getSupplierByCnpj(raw);
+                if (data && data.name) {
+                    supplierInput.value = data.name;
+                    showToast('success', 'Fornecedor', `Nome encontrado ${data.cached ? '(cache)' : 'sucesso'}`);
+                } else {
+                    showToast('warning', 'Fornecedor', 'Nenhum nome retornado para este CNPJ.');
+                }
+            } catch (error) {
+                handleError(error, 'Buscar CNPJ');
+            } finally {
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }
+        };
+
+        btn.addEventListener('click', doLookup);
+        cnpjInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                doLookup();
+            }
+        });
     }
 }
 

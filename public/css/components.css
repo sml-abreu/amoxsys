@@ -106,12 +106,6 @@
     color: var(--error-500);
 }
 
-.form-hint {
-    margin-top: var(--space-1);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-}
-
 /* Cards */
 .card {
     background-color: var(--bg-primary);
