@@ -111,6 +111,13 @@ class EntriesPage {
     }
 
     showAddEntryModal() {
+        const todayLocal = (() => {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        })();
         const content = `
             <form class="modal-form" id="entry-form">
                 <div class="form-group">
@@ -129,7 +136,7 @@ class EntriesPage {
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="entryDate">Data de Entrada *</label>
-                        <input type="date" class="form-input" name="entryDate" id="entryDate" value="${new Date().toISOString().split('T')[0]}" required>
+                        <input type="date" class="form-input" name="entryDate" id="entryDate" value="${todayLocal}" required>
                     </div>
                 </div>
                 <div class="form-group">
@@ -235,7 +242,7 @@ class EntriesPage {
         const data = {
             productId: formData.get('productId'),
             quantity: parseInt(formData.get('quantity')),
-            entryDate: formData.get('entryDate') + 'T00:00:00.000Z',
+            entryDate: formData.get('entryDate'),
             supplier: formData.get('supplier')
         };
         

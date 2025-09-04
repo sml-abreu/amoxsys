@@ -2,7 +2,16 @@
 
 // Date formatting
 function formatDate(dateString) {
+    if (!dateString) return '';
+    // If starts with YYYY-MM-DD, treat as a pure date without timezone conversion
+    const isoDateMatch = /^\s*(\d{4})-(\d{2})-(\d{2})/.exec(String(dateString));
+    if (isoDateMatch) {
+        const [, y, m, d] = isoDateMatch;
+        return `${d}/${m}/${y}`;
+    }
+    // Fallback to Date parsing for other formats
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) return '';
     return date.toLocaleDateString('pt-BR', {
         day: '2-digit',
         month: '2-digit',

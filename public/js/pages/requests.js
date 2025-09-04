@@ -161,6 +161,13 @@ class RequestsPage {
     }
 
     showAddRequestModal() {
+        const todayLocal = (() => {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        })();
         const content = `
             <form class="modal-form" id="request-form">
                 <div class="form-group">
@@ -197,7 +204,7 @@ class RequestsPage {
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="requestDate">Data da Requisição *</label>
-                        <input type="date" class="form-input" name="requestDate" id="requestDate" value="${new Date().toISOString().split('T')[0]}" required>
+                        <input type="date" class="form-input" name="requestDate" id="requestDate" value="${todayLocal}" required>
                     </div>
                 </div>
                 <div class="form-actions">
@@ -291,7 +298,7 @@ class RequestsPage {
             userId: formData.get('userId'),
             productId: formData.get('productId'),
             quantity: parseInt(formData.get('quantity')),
-            requestDate: formData.get('requestDate') + 'T00:00:00.000Z'
+            requestDate: formData.get('requestDate')
         };
         
         // Validate form
